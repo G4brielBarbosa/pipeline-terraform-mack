@@ -1,0 +1,28 @@
+# =====================================================================
+# Exemplo de valores. Copie para terraform.tfvars e ajuste conforme
+# necessário:  cp terraform.tfvars.example terraform.tfvars
+# =====================================================================
+
+aws_region   = "us-east-1"
+project_name = "iac-webapp"
+
+# Rede
+vpc_cidr            = "10.0.0.0/16"
+availability_zones  = ["us-east-1a", "us-east-1b"]
+public_subnet_cidrs = ["10.0.1.0/24", "10.0.2.0/24"]
+
+# Computação
+instance_type = "t3.micro"
+# ami_id      = "ami-xxxxxxxx"   # opcional; vazio = Amazon Linux 2023 mais recente
+# key_name    = "minha-chave"    # opcional
+
+# Auto Scaling
+asg_min_size         = 2
+asg_max_size         = 4
+asg_desired_capacity = 2
+cpu_target_value     = 80
+
+# Route 53 (opcional) — deixe create_dns_record = false se não tiver domínio
+create_dns_record = false
+# hosted_zone_id  = "Z0123456789ABCDEFGHIJ"
+# record_name     = "www.exemplo.com"
